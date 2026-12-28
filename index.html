@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileGuard | 文件完整性校验工具</title>
+<link rel="stylesheet" href="style.css">
+<script src="core.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="brand">FileGuard <span>v0.1</span></div><h1>文件完整性校验工具</h1><p>本地计算 SHA-256 · 校验文件内容 · 检测目录变化</p><p class="privacy">所有文件均在浏览器本地处理，不需要上传。</p></header>
+<main>
+<section><h2>1. 文件哈希与校验</h2><label for="single">选择文件</label><input id="single" type="file"><label for="expected">预期 SHA-256（选填）</label><input id="expected" type="text" placeholder="64位十六进制摘要" maxlength="64" spellcheck="false"><button id="hash">计算 / 校验</button><pre id="hash-result" role="status">等待选择文件</pre></section>
+<section><h2>2. 文件夹变更检测</h2><p>先为目录生成基准清单，之后加载清单并重新选择同一目录，即可比较文件的新增、删除和内容变化。</p><label for="folder">选择文件夹（含子目录）</label><input id="folder" type="file" webkitdirectory multiple><label for="baseline">加载已有基准（JSON，比较时使用）</label><input id="baseline" type="file" accept=".json,application/json"><div class="actions"><button id="snapshot">生成基准清单</button><button id="compare" class="secondary">比较变更</button></div><pre id="folder-result" role="status">等待操作</pre></section>
+<section><h2>3. 重复文件检测</h2><p>在所选文件中按 SHA-256 分组，找出内容完全相同的文件。不删除任何文件。</p><label for="dups">选择多个文件</label><input id="dups" type="file" multiple><button id="duplicates">查找重复文件</button><pre id="dup-result" role="status">等待选择文件</pre></section>
+<section><h2>4. 检测报告</h2><p>将本次操作结果导出为 JSON，便于留档和复查。</p><button id="report" class="secondary">导出报告</button><p id="report-result" role="status"></p></section>
+</main><footer>SHA-256 只能判断内容是否变化；基准摘要应来自可信来源。单文件大小上限 100 MiB。</footer>
+</body></html>
